@@ -1,6 +1,6 @@
 [project]
 name = "chronoclicker"
-version = "2.4.0"
+version = "3.0.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
@@ -10,4 +10,5 @@ dependencies = [
     "chardet~=7.4.1",
     "cx-freeze~=8.6.3",
     "cryptography~=46.0.7",
+    "pydoll-python>=3.0.1",
 ]

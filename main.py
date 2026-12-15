@@ -7,7 +7,6 @@ import random
 import re
 import threading
 import time
-from typing import Union, Callable, Dict, List, Coroutine
 from functools import partial
 from threading import Thread
 import tkinter as tk
@@ -22,7 +21,7 @@ import token_handler
 from clicker_utils import get_text
 from browser_nav import DriverWrapper
 
-CHRONOCLICKER_VERSION = "2.4"
+CHRONOCLICKER_VERSION = "3.0"
 
 
 class ChronoclickerGUI:
@@ -51,10 +50,7 @@ class ChronoclickerGUI:
         self.config = clicker_utils.load_json("config.json")
         self.aliases = clicker_utils.load_json("aliases.json")
 
-        CallableType = Callable[[], Union[bool, List[str], Coroutine]]
-        CallableWithParamsType = Callable[[List[str]], Union[bool, List[str], Coroutine]]
-
-        self.comm_dict: Dict[str, Union[CallableType, CallableWithParamsType]] = {
+        self.comm_dict = {
             "test": self.test,
             "smell": self.smell,
             "save_char": self.save_char,
@@ -137,10 +133,6 @@ class ChronoclickerGUI:
 
         self.driver_loop = asyncio.new_event_loop()
         Thread(target=self.start_driver_loop, daemon=True).start()
-
-        # if os.name == "nt":
-        #     from ctypes import windll
-        #     windll.shcore.SetProcessDpiAwareness(1)
 
         self.root = tk.Tk()
         self.root.geometry("800x600")
